@@ -39,13 +39,19 @@ class Level extends Game{
             new Collectible(700, canHeight-75, 30, 30, 'yellow', Images.collectible),
             new Collectible(80, canHeight-75, 30, 30, 'yellow', Images.collectible),
             new Collectible(1150, canHeight-640, 30, 30, 'yellow', Images.collectible),
+            new Collectible(1250, canHeight-75, 30, 30, 'yellow', Images.collectible),
+            new Collectible(1050, canHeight-250, 30, 30, 'yellow', Images.collectible),
+            new Collectible(600, canHeight-350, 30, 30, 'yellow', Images.collectible),
         ];
 
         let enemies = [
             new Enemy(210, canHeight-200, 128, 128, 'red', Images.enemy, 50),
             new Enemy(650, canHeight-100, 128, 128, 'red', Images.enemy, 100),
+            new Enemy(450, canHeight-300, 128, 128, 'red', Images.enemy, 140),
             new Enemy(1400, canHeight-100, 128, 128, 'red', Images.enemy, 100),
             new Enemy(1850, canHeight-500, 128, 128, 'red', Images.enemy, 25),
+            new Enemy(320, canHeight-10, 128, 128, 'red', Images.enemy, 70),
+            
         ]
 
         let checkpoints = [
