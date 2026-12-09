@@ -36,9 +36,9 @@ class Level extends Game{
         ];
 
         let enemies = [
-            new Enemy(210, canHeight-200, 40, 70, 'red', Images.enemy, 50),
-            new Enemy(650, canHeight-100, 40, 70, 'red', Images.enemy, 100),
-            new Enemy(1400, canHeight-300, 40, 70, 'red', Images.enemy, 100),
+            new Enemy(210, canHeight-700, 128, 128, 'red', Images.enemy, 50),
+            new Enemy(650, canHeight-100, 128, 128, 'red', Images.enemy, 100),
+            new Enemy(1400, canHeight-300, 128, 128, 'red', Images.enemy, 100),
         ]
 
         let checkpoints = [

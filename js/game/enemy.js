@@ -3,12 +3,23 @@ import Renderer from "../engine/renderer.js"
 import Physics from "../engine/physics.js"
 import {Images} from "../engine/resources.js"
 import Projectile from "./projectile.js"
+import {enemyAni} from "./animationEnemy.js"
+import Animator from "../engine/Animator.js"
+import Animation from "../engine/Animation.js"
 
 class Enemy extends GameObject{
     constructor(x, y, w, h, colour, img, moveLimit){
         super(x,y);
-        this.addComponent(new Renderer(colour, w, h, img));
+        //this.addComponent(new Renderer(colour, w, h, img));
         this.addComponent(new Physics({x:40, y:0},{x:0, y:0}));
+
+        this.animator = new Animator('blue', 90,128);
+        this.addComponent(this.animator);
+        let enemyAnimation = new Animation('blue', w, h, enemyAni, 2);
+        this.animator.addAnimation("Idle", enemyAnimation);
+        this.animator.setAnimation("Idle");
+        this.renderer = this.animator;
+
         this.tag = "enemy";
         this.moveLimit = moveLimit;
         this.amountMoved = 0;

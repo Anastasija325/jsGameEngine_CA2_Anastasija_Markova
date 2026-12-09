@@ -19,11 +19,11 @@ class Player extends GameObject{
         //this.renderer = new Renderer('blue', 30, 60, img);
         //this.addComponent(this.renderer);
 
-        this.animator = new Animator('blue', 30,60);
+        this.animator = new Animator('blue', 36,64);
         this.addComponent(this.animator);
 
-        let walk = new Animation('blue', 45, 60, playerRun, 10);
-        let idle = new Animation('blue', 30, 60, playerIdle, 10);
+        let walk = new Animation('blue', 36, 64, playerRun, 10);
+        let idle = new Animation('blue', 36, 64, playerIdle, 10);
         this.animator.addAnimation("walk", walk);
         this.animator.addAnimation("idle", idle);
         this.animator.setAnimation("idle");
