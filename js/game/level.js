@@ -10,6 +10,7 @@ import PlayerUI from "./PlayerUI.js"
 import Button from "./Button.js"
 import Checkpoint from "./Checkpoint.js"
 import PowerUp from "./PowerUp.js"
+import WinUI from "./WinUI.js"
 
 
 class Level extends Game{
@@ -92,8 +93,19 @@ class Level extends Game{
         this.addGameObject(this.player);
         this.playerUI = new PlayerUI(this.canvas.width-100,10);
         this.addGameObject(this.playerUI);
-        this.addGameObject(new Button(this.canvas.width/2 - 50, 10, 100, 40, 'blue', "Pause"));
+        this.addGameObject(new Button(this.canvas.width/2 - 50, 10, 100, 40, '#8f2243', "Pause"));
 
+    }
+
+    update(deltaTime){
+        if(this.player.score == 70){
+            this.player.score == 100;  
+            this.win = new WinUI(this.player.x-20, this.player.y-50);
+            this.addGameObject(this.win);
+            this.player.speed = 0; 
+            this.player.jumpForce = 0;
+        }
+        super.update(deltaTime);
     }
 }
 

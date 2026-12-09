@@ -6,6 +6,7 @@ import Projectile from "./projectile.js"
 import {enemyAni} from "./animationEnemy.js"
 import Animator from "../engine/Animator.js"
 import Animation from "../engine/Animation.js"
+import Level from "./level.js"
 
 class Enemy extends GameObject{
     constructor(x, y, w, h, colour, img, moveLimit){
