@@ -12,4 +12,18 @@ for(let i = 0; i < 4; i++){
     playerIdle.push(img);
 }
 
-export {playerRun, playerIdle};
+let MplayerRun = [];
+for(let i = 0; i < 6; i++){
+    let img = new Image();
+    img.src = "./resources/images/player/Mecha_Run/Jolene Mecha Run"+(i+1)+".png";
+    MplayerRun.push(img);
+}
+
+let MplayerIdle = [];
+for(let i = 0; i < 3; i++){
+    let img = new Image();
+    img.src = "./resources/images/player/Mecha_Idle/Jolene Mecha"+(i+1)+".png";
+    MplayerIdle.push(img);
+}
+
+export {playerRun, playerIdle, MplayerIdle, MplayerRun};

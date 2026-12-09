@@ -9,6 +9,8 @@ import Animator from "../engine/Animator.js"
 import Animation from "../engine/Animation.js"
 import { playerRun } from "./animationPlayer.js"
 import { playerIdle } from "./animationPlayer.js"
+import { MplayerIdle } from "./animationPlayer.js"
+import { MplayerRun } from "./animationPlayer.js"
 import { AudioFiles } from "../engine/resources.js"
 
 class Player extends GameObject{
@@ -24,8 +26,12 @@ class Player extends GameObject{
 
         let walk = new Animation('blue', 36, 64, playerRun, 10);
         let idle = new Animation('blue', 36, 64, playerIdle, 10);
+        let Mwalk = new Animation('blue', 70, 70, MplayerRun, 6);
+        let Midle = new Animation('blue', 70, 70, MplayerIdle, 3);
         this.animator.addAnimation("walk", walk);
         this.animator.addAnimation("idle", idle);
+        this.animator.addAnimation("Mwalk", Mwalk);
+        this.animator.addAnimation("Midle", Midle);
         this.animator.setAnimation("idle");
         this.renderer = this.animator;
 
@@ -51,6 +57,8 @@ class Player extends GameObject{
         this.groundLevel = gl;
 
         this.score = 0;
+
+        this.isMecha = false;
     }
 
     fire(){
@@ -95,16 +103,31 @@ class Player extends GameObject{
         if(input.isKeyDown('ArrowLeft') || input.isKeyDown('KeyA')){
             physics.velocity.x = -this.speed;
             this.direction = -1;
-            this.animator.setAnimation("walk");
+            if(this.isMecha){
+                this.animator.setAnimation("Mwalk");
+            }
+            else{
+                this.animator.setAnimation("walk");
+            }
         }
         else if(input.isKeyDown('ArrowRight') || input.isKeyDown('KeyD')){
             physics.velocity.x = this.speed;
             this.direction = 1;
-            this.animator.setAnimation("walk");
+            if(this.isMecha){
+                this.animator.setAnimation("Mwalk");
+            }
+            else{
+                this.animator.setAnimation("walk");
+            }
         }
         else{
             physics.velocity.x = 0;
-            this.animator.setAnimation("idle");
+            if(this.isMecha){
+                this.animator.setAnimation("Midle");
+            }
+            else{
+                this.animator.setAnimation("idle");
+            }
             
         }
         
@@ -156,12 +179,23 @@ class Player extends GameObject{
                 this.die();
             }
         }
+
+        let powerUps = this.game.gameObjects.filter((obj) => obj.tag == "pu");
+        for (const pu of powerUps){
+            if(physics.isColliding(pu.getComponent(Physics))){
+                this.isMecha = true;
+                this.jumpForce = 400;
+                this.game.removeGameObject(pu);
+            }
+        }
+
         this.cooldownTimer += deltaTime;
         super.update(deltaTime);
 
         if(this.y > this.groundLevel){
             this.die();
         }
+
     }
 
     startJump(){
@@ -185,6 +219,7 @@ class Player extends GameObject{
         const particleSystem = new ParticleSystem(collectible.x, collectible.y, 'white', 30, 1, 0.5);
         this.game.addGameObject(particleSystem);
     }
+
 }
 
 export default Player

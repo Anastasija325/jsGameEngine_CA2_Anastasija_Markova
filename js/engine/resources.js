@@ -6,7 +6,8 @@ const Images = {
   collectible: new Image(),// The Image instance for the enemy.
   tile: new Image(),
   checkpoint: new Image(),
-  projectile: new Image()
+  projectile: new Image(),
+  powerUp: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
@@ -26,5 +27,6 @@ Images.enemyProjectile.src = './resources/images/enemyProjectile/enemyBullet.png
 Images.collectible.src = "./resources/images/collectible/Sunflower.png";
 Images.checkpoint.src = "./resources/images/checkpoint/Checkpoint.png";
 Images.projectile.src = './resources/images/enemyProjectile/enemyBullet.png';
+Images.powerUp.src = './resources/images/PowerUp/Jolene Mecha PoweredDown.png'
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles };

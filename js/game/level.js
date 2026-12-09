@@ -9,6 +9,7 @@ import healthBar from "./healthBar.js"
 import PlayerUI from "./PlayerUI.js"
 import Button from "./Button.js"
 import Checkpoint from "./Checkpoint.js"
+import PowerUp from "./PowerUp.js"
 
 
 class Level extends Game{
@@ -26,26 +27,33 @@ class Level extends Game{
             new Platform(600, canHeight-30, 200, 30, 'green', Images.tile),
             new Platform(0, canHeight-150, 300, 30, 'green', Images.tile),
             new Platform(1000, canHeight-200, 100, 30, 'green', Images.tile),
-            new Platform(1200, canHeight-400, 100, 30, 'green', Images.tile),
+            new Platform(1100, canHeight-600, 100, 30, 'green', Images.tile),
             new Platform(870, canHeight-125, 50, 30, 'green', Images.tile),
             new Platform(1300, canHeight-200, 200, 30, 'green', Images.tile),
             new Platform(1200, canHeight-30, 500, 30, 'green', Images.tile),
+            new Platform(1900, canHeight-450, 500, 30, 'green', Images.tile),
         ];
 
         let collectibles = [
             new Collectible(100, canHeight-195, 30, 30, 'yellow', Images.collectible),
             new Collectible(700, canHeight-75, 30, 30, 'yellow', Images.collectible),
             new Collectible(80, canHeight-75, 30, 30, 'yellow', Images.collectible),
+            new Collectible(1150, canHeight-640, 30, 30, 'yellow', Images.collectible),
         ];
 
         let enemies = [
             new Enemy(210, canHeight-200, 128, 128, 'red', Images.enemy, 50),
             new Enemy(650, canHeight-100, 128, 128, 'red', Images.enemy, 100),
             new Enemy(1400, canHeight-100, 128, 128, 'red', Images.enemy, 100),
+            new Enemy(1850, canHeight-500, 128, 128, 'red', Images.enemy, 25),
         ]
 
         let checkpoints = [
             new Checkpoint(1400, canHeight-328, 22, 128, 'green', Images.checkpoint),
+        ]
+
+        let powerUps = [
+            new PowerUp(1600, canHeight-100, 70, 70, 'blue', Images.powerUp),
         ]
 
         for(const p of platforms){
@@ -65,6 +73,10 @@ class Level extends Game{
 
         for(const ch of checkpoints){
             this.addGameObject(ch);
+        }
+
+        for(const pu of powerUps){
+            this.addGameObject(pu);
         }
 
 
