@@ -1,0 +1,15 @@
+let playerRun = [];
+for(let i = 0; i < 10; i++){
+    let img = new Image();
+    img.src = "./resources/images/player/run/AgentBlack"+(i+1)+".png";
+    playerRun.push(img);
+}
+
+let playerIdle = [];
+for(let i = 0; i < 1; i++){
+    let img = new Image();
+    img.src = "./resources/images/player/AgentBlack.png";
+    playerIdle.push(img);
+}
+
+export {playerRun, playerIdle};

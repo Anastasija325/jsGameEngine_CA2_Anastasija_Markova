@@ -2,21 +2,27 @@
 const Images = {
   player: new Image(), // The Image instance for the player.
   enemy: new Image(),
-  collectible: new Image()// The Image instance for the enemy.
+  enemyProjectile: new Image(),
+  collectible: new Image(),// The Image instance for the enemy.
+  tile: new Image(),
+  checkpoint: new Image()
 };
 
 // Create an AudioFiles object to hold the file paths of the audio resources.
 const AudioFiles = {
-  jump: './resources/audio/jump.mp3', // The file path of the jump sound.
-  collect: './resources/audio/collect.mp3', // The file path of the collect sound.
+  shoot: new Audio('./resources/Sound/shoot.mp3'), // The file path of the jump sound.
+  pickup: new Audio('./resources/Sound/pickup.mp3'), // The file path of the collect sound.
   // Add more audio file paths as needed
 };
 
 // Set the source of the player image.
-Images.player.src = './resources/images/player/Santa.png'; // Update the image path
+Images.player.src = './resources/images/player/AgentBlack.png'; // Update the image path
+Images.tile.src = './resources/images/Ground/GrassCliffMid.png';
 
 // Set the source of the enemy image.
-Images.enemy.src = './resources/images/enemy/enemy.png'; // Update the image path
-Images.collectible.src = "./resources/images/collectible/star.png";
+Images.enemy.src = './resources/images/enemy/generalChrome.png'; // Update the image path
+Images.enemyProjectile.src = './resources/images/enemyProjectile/enemyBullet.png';
+Images.collectible.src = "./resources/images/collectible/Sunflower.png";
+Images.checkpoint.src = "./resources/images/checkpoint/Checkpoint.png";
 // Export the Images and AudioFiles objects so they can be imported and used in other modules.
 export { Images, AudioFiles };
