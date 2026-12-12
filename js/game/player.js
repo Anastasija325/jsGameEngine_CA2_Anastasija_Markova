@@ -12,7 +12,6 @@ import { playerIdle } from "./animationPlayer.js"
 import { MplayerIdle } from "./animationPlayer.js"
 import { MplayerRun } from "./animationPlayer.js"
 import { AudioFiles } from "../engine/resources.js"
-import Level from "./level.js"
 
 class Player extends GameObject{
     
