@@ -14,6 +14,7 @@ const Images = {
 const AudioFiles = {
   shoot: new Audio('./resources/Sound/shoot.mp3'), // The file path of the jump sound.
   pickup: new Audio('./resources/Sound/pickup.mp3'), // The file path of the collect sound.
+  background: new Audio('./resources/Sound/42 - Ways Lost (Blockrock Final).mp3'),
   // Add more audio file paths as needed
 };
 

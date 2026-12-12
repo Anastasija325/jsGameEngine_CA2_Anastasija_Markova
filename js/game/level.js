@@ -11,10 +11,12 @@ import Button from "./Button.js"
 import Checkpoint from "./Checkpoint.js"
 import PowerUp from "./PowerUp.js"
 import WinUI from "./WinUI.js"
+import { AudioFiles } from "../engine/resources.js"
 
 
 class Level extends Game{
     constructor(canvas){
+        AudioFiles.background.play();
         super(canvas);
         let canHeight = this.canvas.height;
         this.player = new Player(10, canHeight-200, Images.player, canHeight);
